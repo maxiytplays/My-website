@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Click Game</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background: #111;
+      color: white;
+      margin-top: 80px;
+    }
+
+    h1 {
+      color: lime;
+    }
+
+    button {
+      padding: 20px 40px;
+      font-size: 20px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      background: red;
+      color: white;
+      margin-top: 20px;
+    }
+
+    button:hover {
+      background: darkred;
+    }
+
+    #score {
+      font-size: 30px;
+      margin-top: 20px;
+    }
+
+    #time {
+      font-size: 20px;
+      color: yellow;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>🔥 Click Speed Game</h1>
+  <p id="time">Time left: 10</p>
+
+  <button onclick="addScore()" id="btn">Click me!</button>
+
+  <p id="score">Score: 0</p>
+
+  <script>
+    let score = 0;
+    let time = 10;
+
+    function addScore() {
+      if (time > 0) {
+        score++;
+        document.getElementById("score").innerText = "Score: " + score;
+      }
+    }
+
+    let countdown = setInterval(() => {
+      time--;
+      document.getElementById("time").innerText = "Time left: " + time;
+
+      if (time === 0) {
+        clearInterval(countdown);
+        document.getElementById("btn").disabled = true;
+        document.getElementById("btn").innerText = "Game Over";
+        alert("Game over! Your score: " + score);
+      }
+    }, 1000);
+  </script>
+
+</body>
+</html>
